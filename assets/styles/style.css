@@ -1,0 +1,66 @@
+/* style.css */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+/* Logo Styling */
+.uto-logo {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #000000 !important;
+}
+
+/* Hero Section */
+.hero {
+  background-color: #f9f9f9;
+  padding: 3rem 0;
+}
+
+/* Booking Card */
+.booking-card {
+  background-color: #0B3041;
+  border-radius: 12px;
+  padding: 2rem;
+  color: white;
+}
+
+/* Labels */
+.booking-card .form-label {
+  font-weight: 500;
+  color: #000000; /* black labels */
+}
+
+/* Inputs inside booking card */
+.booking-card .form-control {
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  color: #0B3041;
+}
+
+.booking-card .form-control::placeholder {
+  color: #6c757d;
+}
+
+.booking-card .form-control:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.25);
+}
+
+/* Button */
+.btn-uto {
+  background-color: #ffcc00;
+  color: #0B3041;
+  font-weight: bold;
+  padding: 0.8rem;
+  font-size: 1.1rem;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-uto:hover {
+  background-color: #e6b800;
+  color: #0B3041;
+}

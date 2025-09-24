@@ -1,5 +1,11 @@
-import { startStimulusApp } from '@symfony/stimulus-bundle';
+// assets/bootstrap.js
 
-const app = startStimulusApp();
-// register any custom, 3rd party controllers here
-// app.register('some_controller_name', SomeImportedController);
+// Import your CSS if needed
+import './styles/app.css';
+
+
+// Example JS initialization
+console.log('Hello from bootstrap.js!');
+
+// You can import other JS files here
+// import './my-custom-file.js';
