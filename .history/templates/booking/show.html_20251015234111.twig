@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking Details{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/booking.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- Top Bar -->
+<nav class="navbar navbar-expand-lg uto-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{{ path('app_admin') }}">Uto</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <!-- Page Title -->
+  <h1 class="page-title">Booking Details</h1>
+
+  <!-- Card with Details -->
+  <div class="uto-card">
+    <table class="details-table">
+        <tbody>
+            <tr>
+                <th>ID</th>
+                <td>{{ booking.id }}</td>
+            </tr>
+            <tr>
+                <th>Pickup Location</th>
+                <td>{{ booking.pickupLocation }}</td>
+            </tr>
+            <tr>
+                <th>Drop-off Location</th>
+                <td>{{ booking.dropoffLocation }}</td>
+            </tr>
+            <tr>
+                <th>Pickup Date</th>
+                <td>{{ booking.pickupDate ? booking.pickupDate|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Return Date</th>
+                <td>{{ booking.returnDate ? booking.returnDate|date('Y-m-d') : '' }}</td>
+            </tr>
+            <!-- Removed status row to fix error -->
+        </tbody>
+    </table>
+
+    <!-- Buttons -->
+    <div class="d-flex">
+      <a href="{{ path('app_booking_index') }}" class="btn btn-outline-secondary">← Back to List</a>
+      <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-warning">✏ Edit</a>
+      {{ include('booking/_delete_form.html.twig') }}
+    </div>
+  </div>
+</div>
+{% endblock %}

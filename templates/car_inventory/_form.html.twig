@@ -1,0 +1,39 @@
+{% block body %}
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-logo">Uto Mobility</div>
+    <ul class="sidebar-menu">
+      <li><a href="{{ path('app_admin') }}">🏠 Dashboard</a></li>
+      <li><a href="{{ path('app_car_inventory_index') }}">🚗 Car Inventory</a></li>
+      <li><a href="{{ path('app_booking_index') }}">📅 Bookings</a></li>
+      <li><a href="{{ path('app_user_index') }}">👥 Users</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-content">
+    <nav class="navbar uto-topbar">
+      <div class="container-fluid">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+        <a class="navbar-brand fw-bold" href="{{ path('app_admin') }}">Uto</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1 class="page-title">Create / Edit Car</h1>
+
+      <!-- ✅ The form stays only inside this main area -->
+      <div class="form-container">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-create">Save</button>
+        {{ form_end(form) }}
+      </div>
+
+      <a href="{{ path('app_car_inventory_index') }}" class="btn btn-back mt-3">← Back</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

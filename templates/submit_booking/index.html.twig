@@ -1,0 +1,87 @@
+{# templates/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Submit Booking{% endblock %}
+
+{% block body %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-uto">
+  <div class="container">
+    <a class="navbar-brand fw-bold uto-logo" href="#">
+      <i class="fas fa-car me-2"></i>Uto
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1 class="hero-title mb-3">Book your Rental</h1>
+      <p class="hero-subtitle mb-5">Rent premium cars with Uto – seamless, reliable, and affordable.</p>
+      
+   <form action="{{ path('save_booking') }}" method="POST">
+  <div class="row">
+    <!-- Pickup Section -->
+    <div class="col-lg-6">
+      <div class="section-group">
+        <h5 class="section-title"><i class="fas fa-map-marker-alt me-2"></i>Pickup Details</h5>
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="pickupLocation" class="form-label">Pickup Location</label>
+            <div class="input-group">
+              <span class="input-icon"><i class="fas fa-search-location"></i></span>
+              <input type="text" name="pickupLocation" id="pickupLocation" class="form-control" placeholder="City, address, or POI" required>
+            </div>
+          </div>
+          <div class="col-6">
+            <label for="pickupDate" class="form-label">Date</label>
+            <input type="date" name="pickupDate" id="pickupDate" class="form-control" required>
+          </div>
+          <div class="col-6">
+            <label for="pickupTime" class="form-label">Time</label>
+            <input type="time" name="pickupTime" id="pickupTime" class="form-control" required>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drop-off/Return Section -->
+    <div class="col-lg-6">
+      <div class="section-group">
+        <h5 class="section-title"><i class="fas fa-flag-checkered me-2"></i>Return Details</h5>
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="dropoffLocation" class="form-label">Drop-off Location</label>
+            <input type="text" name="dropoffLocation" id="dropoffLocation" class="form-control" placeholder="City, address, or POI" required>
+          </div>
+          <div class="col-6">
+            <label for="returnDate" class="form-label">Date</label>
+            <input type="date" name="returnDate" id="returnDate" class="form-control" required>
+          </div>
+          <div class="col-6">
+            <label for="returnTime" class="form-label">Time</label>
+            <input type="time" name="returnTime" id="returnTime" class="form-control" required>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Button -->
+  <div class="text-center mt-4">
+    <button type="submit" class="btn btn-uto">
+      <i class="fas fa-search me-2"></i>Submit booking
+    </button>
+  </div>
+</form>
+
+{% endblock %}

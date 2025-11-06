@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Booking Index{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <link rel="stylesheet" href="{{ asset('styles/booking.css') }}">
+  <link rel="stylesheet" href="{{ asset('styles/admin_sidebar.css') }}">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+{% endblock %}
+
+{% block body %}
+<div class="admin-layout">
+  
+  <!-- ✅ Sidebar (same as Car Inventory) -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>Uto</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="{{ path('app_admin') }}">🏠 Dashboard</a></li>
+      <li><a href="{{ path('app_car_inventory_index') }}">🚗 Car Inventory</a></li>
+      <li><a href="{{ path('app_booking_index') }}" class="active">📅 Bookings</a></li>
+      <li><a href="{{ path('app_user_index') }}">👥 Customers</a></li>
+    </ul>
+  </aside>
+
+  <!-- ✅ Main Content -->
+  <main class="admin-content">
+    <nav class="navbar navbar-expand-lg uto-topbar">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1 class="page-title">Booking Index</h1>
+
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pickup Location</th>
+              <th>Drop-off Location</th>
+              <th>Pickup Date</th>
+              <th>Return Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for booking in bookings %}
+            <tr>
+              <td>{{ booking.id }}</td>
+              <td>{{ booking.pickupLocation }}</td>
+              <td>{{ booking.dropoffLocation }}</td>
+              <td>{{ booking.pickupDate ? booking.pickupDate|date('Y-m-d') : '' }}</td>
+              <td>{{ booking.returnDate ? booking.returnDate|date('Y-m-d') : '' }}</td>
+              <td>
+                <a href="{{ path('app_booking_show', {'id': booking.id}) }}" class="btn btn-show">👁 Show</a>
+                <a href="{{ path('app_booking_edit', {'id': booking.id}) }}" class="btn btn-edit">✏ Edit</a>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="6" style="text-align:center; padding:2rem;">No bookings found</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ✅ Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  // Sidebar toggle
+  $('#sidebarToggle').on('click', function() {
+    $('.admin-sidebar').toggleClass('collapsed');
+    $('.admin-content').toggleClass('expanded');
+  });
+
+  // DataTables init
+  $('.table').DataTable({
+    ordering: false,
+    paging: true,
+    searching: true
+  });
+});
+</script>
+{% endblock %}

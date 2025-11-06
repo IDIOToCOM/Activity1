@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Car Inventory{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <link rel="stylesheet" href="{{ asset('styles/car_inventory.css') }}">
+  <link rel="stylesheet" href="{{ asset('styles/admin_sidebar.css') }}">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+{% endblock %}
+
+{% block body %}
+<div class="admin-layout">
+  
+  <!-- ✅ Sidebar (same as Admin Panel) -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <h2>Uto Admin</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="{{ path('app_admin') }}">🏠 Dashboard</a></li>
+      <li><a href="{{ path('app_car_inventory_index') }}" class="active">🚗 Car Inventory</a></li>
+      <li><a href="{{ path('app_booking_index') }}">📅 Bookings</a></li>
+      <li><a href="{{ path('app_user_index') }}">👥 Customers</a></li>
+    </ul>
+  </aside>
+
+  <!-- ✅ Main Content -->
+  <main class="admin-content">
+    <nav class="navbar navbar-expand-lg uto-topbar">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1 class="page-title">Car Inventory</h1>
+
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Type</th>
+              <th>Price / Day</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for car_inventory in car_inventories %}
+            <tr>
+              <td data-label="ID">{{ car_inventory.id }}</td>
+              <td data-label="Brand">{{ car_inventory.Brand }}</td>
+              <td data-label="Model">{{ car_inventory.Model }}</td>
+              <td data-label="Type">{{ car_inventory.Type }}</td>
+              <td data-label="Price / Day">₱{{ car_inventory.PricePerDay }}</td>
+              <td data-label="Status">
+                <span class="status {% if car_inventory.Status|lower == 'available' %}available{% else %}unavailable{% endif %}">
+                  {{ car_inventory.Status }}
+                </span>
+              </td>
+              <td data-label="Actions">
+                <a href="{{ path('app_car_inventory_show', {'id': car_inventory.id}) }}" class="btn btn-show">👁 Show</a>
+                <a href="{{ path('app_car_inventory_edit', {'id': car_inventory.id}) }}" class="btn btn-edit">✏ Edit</a>
+              </td>
+            </tr>
+          {% else %}
+            <tr>
+              <td colspan="7" style="text-align:center; padding:2rem;">No records found</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center mt-3">
+        <a href="{{ path('app_car_inventory_new') }}" class="btn btn-create">➕ Create New Car</a>
+  </main>
+</div>
+
+<!-- ✅ Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  // Sidebar toggle for mobile
+  $('#sidebarToggle').on('click', function() {
+    $('.admin-sidebar').toggleClass('collapsed');
+    $('.admin-content').toggleClass('expanded');
+  });
+
+  // DataTable custom filtering
+  $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+    const status = data[5].trim().toLowerCase();
+    const search = $('.dataTables_filter input').val().trim().toLowerCase();
+    if (!search) return true;
+    if (search === 'available') return status === 'available';
+    if (search === 'unavailable') return status === 'unavailable';
+    return data.join(' ').toLowerCase().includes(search);
+  });
+
+  const table = $('.table').DataTable({
+    ordering: false,
+    paging: true,
+    searching: true
+  });
+
+  $('.dataTables_filter input').on('keyup', function() {
+    table.draw();
+  });
+});
+</script>
+{% endblock %}

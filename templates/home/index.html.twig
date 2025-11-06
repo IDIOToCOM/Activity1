@@ -1,85 +1,117 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uto Mobility</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-</head>
-<body>
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold uto-logo" href="#">Uto</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-        </ul>
-      </div>
+{# templates/index.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Uto Mobility{% endblock %}
+
+{% block body %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-uto">
+  <div class="container">
+    <a class="navbar-brand fw-bold uto-logo" href="#">
+      <i class="fas fa-car me-2"></i>Uto
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
     </div>
-  </nav>
+  </div>
+</nav>
 
-  <!-- Hero Section -->
-  <section class="hero d-flex align-items-center">
-    <div class="container">
-      <h2 class="hero-title text-center mb-4">Car Rental with Uto</h2>
-
-      <!-- Booking Card -->
-      <div class="booking-card shadow-lg">
-        <form>
-          <div class="row g-3 align-items-end">
-            
-            <!-- Pickup Location -->
-            <div class="col-md-4">
-              <label for="pickupLocation" class="form-label">Pickup location</label>
-              <input type="text" id="pickupLocation" class="form-control" placeholder="City, address, point of interest">
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content text-center">
+      <h1 class="hero-title mb-3">Discover Freedom on the Road</h1>
+      <p class="hero-subtitle mb-5">Rent premium cars with Uto Mobility – seamless, reliable, and affordable.</p>
+      
+      <!-- Booking Form -->
+      <div class="booking-container">
+        <div class="booking-card">
+          <div class="row">
+            <!-- Pickup Section -->
+            <div class="col-lg-6">
+              <div class="section-group">
+                <h5 class="section-title"><i class="fas fa-map-marker-alt me-2"></i>Pickup Details</h5>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="pickupLocation" class="form-label">Pickup Location</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-search-location"></i></span>
+                      <input type="text" id="pickupLocation" class="form-control" placeholder="City, address, or POI">
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label for="pickupDate" class="form-label">Date</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-calendar-alt"></i></span>
+                      <input type="date" id="pickupDate" class="form-control">
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label for="pickupTime" class="form-label">Time</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-clock"></i></span>
+                      <input type="time" id="pickupTime" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- Pickup Date -->
-            <div class="col-md-2">
-              <label for="pickupDate" class="form-label">Pickup date</label>
-              <input type="date" id="pickupDate" class="form-control">
-            </div>
-
-            <!-- Pickup Time -->
-            <div class="col-md-2">
-              <label for="pickupTime" class="form-label">Pickup time</label>
-              <input type="time" id="pickupTime" class="form-control">
-            </div>
-
-            <!-- Return Date -->
-            <div class="col-md-2">
-              <label for="returnDate" class="form-label">Return date</label>
-              <input type="date" id="returnDate" class="form-control">
-            </div>
-
-            <!-- Return Time -->
-            <div class="col-md-2">
-              <label for="returnTime" class="form-label">Return time</label>
-              <input type="time" id="returnTime" class="form-control">
-            </div>
-
-            <!-- Search Button -->
-            <div class="col-12 d-grid mt-3">
-              <button type="submit" class="btn btn-uto">Search now</button>
+            <!-- Drop-off/Return Section -->
+            <div class="col-lg-6">
+              <div class="section-group">
+                <h5 class="section-title"><i class="fas fa-flag-checkered me-2"></i>Return Details</h5>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="dropoffLocation" class="form-label">Drop-off Location</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-search-location"></i></span>
+                      <input type="text" id="dropoffLocation" class="form-control" placeholder="City, address, or POI">
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label for="returnDate" class="form-label">Date</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-calendar-alt"></i></span>
+                      <input type="date" id="returnDate" class="form-control">
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label for="returnTime" class="form-label">Time</label>
+                    <div class="input-group">
+                      <span class="input-icon"><i class="fas fa-clock"></i></span>
+                      <input type="time" id="returnTime" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </form>
+
+          <!-- Search Button -->
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-uto">
+              <i class="fas fa-search me-2"></i>Search Cars
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer class="text-center py-3 border-top mt-5">
-    <small>© 2025 Uto Mobility</small>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<!-- Footer -->
+<footer class="footer">
+  <div class="container text-center">
+    <small>&copy; 2025 Uto Mobility. All rights reserved.</small>
+  </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add New Car{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/car_inventory.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- Top Bar -->
+<nav class="navbar navbar-expand-lg uto-topbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="{{ path('app_admin') }}">Uto</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- Page Title -->
+  <h1 class="page-title">Add New Car</h1>
+
+  <!-- Form Card -->
+  <div class="uto-card">
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+      
+      {% for field in form %}
+        {% if field.vars.name != '_token' %}
+          <div class="form-group mb-3">
+            {{ form_label(field) }}
+            {{ form_widget(field, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(field) }}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <div class="d-flex justify-content-between mt-4">
+        <a href="{{ path('app_car_inventory_index') }}" class="btn btn-outline-secondary">← Back to List</a>
+        <button class="btn btn-success">✔ Create</button>
+      </div>
+    {{ form_end(form) }}
+  </div>
+</div>
+{% endblock %}

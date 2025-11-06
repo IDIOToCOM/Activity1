@@ -1,0 +1,162 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard - Uto Mobility{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/adminpanel.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- Animated Background -->
+<div class="bg-decoration">
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+    <div class="bg-circle"></div>
+</div>
+
+<div class="admin-wrapper">
+
+    <!-- ✅ SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>Uto</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ path('app_admin') }}" class="{% if app.request.attributes.get('_route') == 'app_admin' %}active{% endif %}">🏠 Dashboard</a>
+            <a href="{{ path('app_car_inventory_index') }}" class="{% if app.request.attributes.get('_route') == 'app_car_inventory_index' %}active{% endif %}">🚗 Cars</a>
+            <a href="{{ path('app_booking_index') }}" class="{% if app.request.attributes.get('_route') == 'app_booking_index' %}active{% endif %}">📅 Bookings</a>
+            <a href="#" class="user-link">👥 Customers</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-container">
+        <!-- Header Section -->
+        <header class="admin-header">
+            <div class="admin-logo"></div>
+            <h1 class="admin-title">Uto Admin Panel</h1>
+            <p class="admin-subtitle">Manage your fleet, bookings, and customers efficiently</p>
+        </header>
+
+        <!-- Quick Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <span class="stat-value" id="totalCars">--</span>
+                    <span class="stat-label">Total Cars</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">📅</div>
+                <div class="stat-content">
+                    <span class="stat-value" id="activeBookings">--</span>
+                    <span class="stat-label">Active Bookings</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <span class="stat-value" id="totalUsers">--</span>
+                    <span class="stat-label">Total Users</span>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <span class="stat-value" id="revenue">--</span>
+                    <span class="stat-label">Revenue</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Cards Grid -->
+        <div class="cards-grid">
+            <!-- Car Inventory Card -->
+            <div class="admin-card cars">
+                <div class="card-header-badge">
+                    <span class="badge-dot"></span>
+                    <span>Active</span>
+                </div>
+                <div class="icon-wrapper">
+                    <span class="admin-icon">🚗</span>
+                </div>
+                <div class="card-content">
+                    <h3>Car Inventory</h3>
+                    <p>Manage your vehicle fleet, add new cars, update availability, and track maintenance schedules.</p>
+                    <a href="{{ path('app_car_inventory_index') }}" class="btn-action">
+                        <span>Manage Cars</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Bookings Card -->
+            <div class="admin-card bookings">
+                <div class="card-header-badge">
+                    <span class="badge-dot"></span>
+                    <span>Live</span>
+                </div>
+                <div class="icon-wrapper">
+                    <span class="admin-icon">📅</span>
+                </div>
+                <div class="card-content">
+                    <h3>Bookings</h3>
+                    <p>View and manage all customer reservations, approve requests, and handle cancellations efficiently.</p>
+                    <a href="{{ path('app_booking_index') }}" class="btn-action">
+                        <span>Manage Bookings</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+
+            <!-- Users Card -->
+            <div class="admin-card users">
+                <div class="card-header-badge">
+                    <span class="badge-dot"></span>
+                    <span>Monitored</span>
+                </div>
+                <div class="icon-wrapper">
+                    <span class="admin-icon">👥</span>
+                </div>
+                <div class="card-content">
+                    <h3>Users</h3>
+                    <p>Manage customer accounts, view user activity, handle permissions, and analyze user behavior.</p>
+                    <a href class="btn-action">
+                        <span>Manage Users</span>
+                        <span class="btn-icon">→</span>
+                    </a>
+                </div>
+                <div class="card-glow"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        }
+
+        animateCounter(document.getElementById('totalCars'), {{ totalCars }});
+        animateCounter(document.getElementById('activeBookings'), {{ activeBookings }});
+        animateCounter(document.getElementById('totalUsers'), {{ totalUsers }});
+        document.getElementById('revenue').textContent = '${{ revenue }}';
+    </script>
+{% endblock %}

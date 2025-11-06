@@ -15,4 +15,6 @@ class HomeController extends AbstractController
             'title' => 'Welcome to Uto Mobility',
         ]);
     }
+
+    
 }
